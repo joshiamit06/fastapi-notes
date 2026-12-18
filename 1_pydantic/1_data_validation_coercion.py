@@ -44,3 +44,14 @@ user = User(name="Amit", age="30") # Automatically converts "25" to an integer
 print(user) # name='John' age=25
 print(user.age, type(user.age))   # 30 <class 'int'>
 
+# we dont need to add self and __init__ method in class to declare variables while using pydantic
+# we need self while calling it in instance methods like below
+class User(BaseModel):
+    name: str
+
+    def rename(self, new_name: str) -> None:
+        self.name = new_name
+
+user = User(name="Amit")
+user.rename("Ajay")
+print(user.name)  # Ajay
