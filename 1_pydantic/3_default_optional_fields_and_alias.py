@@ -12,7 +12,6 @@ user = User(age=20)
 # ValidationError: name field required
 
 # This can be also done with Field class
-
 class FieldUser(BaseModel):
     name: str = Field(..., alias="fullName")  # Required field (...)
     age: int = Field(default=18)  # Optional with default
