@@ -54,3 +54,15 @@ async def read_items_w_validations(
 # ge: greater than or equal
 # lt: less than
 # le: less than or equal
+
+
+# Difference between Field() and Annotated()
+
+#Field() defines the rule. Annotated attaches that rule to a specific type, even inside a list.
+
+age: int = Field(ge=18)                     # The age must be at least 18
+ages: list[int] = Field(min_length=2)       # The list must have at least 2 items
+ages: list[Annotated[int, Field(ge=18)]]    # Each item must be at least 18
+
+#Use Field() directly when the rule applies to the whole field. 
+#Use Annotated when the rule applies to each item in a list or when you want to reuse the same rule across fields.
